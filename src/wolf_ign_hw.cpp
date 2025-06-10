@@ -63,8 +63,8 @@ bool WolfRobotHwIgn::initSim(ros::NodeHandle model_nh,
             const ignition::gazebo::components::Imu * /*_imu*/,
             const ignition::gazebo::components::Name * _name) -> bool
       {
-        if(selected_imu == _name->Data())
-        {
+        //if(selected_imu == _name->Data())
+        //{
           ROS_INFO_STREAM_NAMED(CLASS_NAME,"Loading IMU sensor: " << _name->Data());
           WolfRobotHwInterface::initializeImuInterface(_name->Data());
 
@@ -77,7 +77,7 @@ bool WolfRobotHwIgn::initSim(ros::NodeHandle model_nh,
             imu_topic_name_ = sensorTopicComp->Data();
           }
           registerInterface(&imu_sensor_interface_);
-        }
+        //}
         return true;
       });
     }
